@@ -82,4 +82,4 @@ You have two options:
 
 1) Create a _pull request_ to our [__public__ repository](https://gitlab.itexico.com/technical_exercises_mobile/Android_Native). Note that your *fork* will be public for anyone to see.
 
-2) In case you prefer some privacy, create a repository with the name **iOS_native_exercise** in your Gitlab, GitHub or Bitbucket account, add the user @darkgeat(Gitlab) or @giovas17(Github) as a collaborator (read-only access is enough) and send an email to **fcerda@itexico.net** to let us know.
+2) In case you prefer some privacy, create a repository with the name **Android_native_exercise** in your Gitlab, GitHub or Bitbucket account, add the user @darkgeat(Gitlab) or @giovas17(Github) as a collaborator (read-only access is enough) and send an email to **fcerda@itexico.net** to let us know.
