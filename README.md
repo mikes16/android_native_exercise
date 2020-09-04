@@ -24,13 +24,10 @@ Create an Android app that shows a list of movies with the next especifications
 
 * You must use Java and/or Kotlin
 * Your app must work in the latest version of Android
-* It must be tested in the following device’s emulators (use native Android emulators to run your tests):
-  * Google Nexus 6 - Android 5.1
-  * Google Nexus 9 - Android 8.0
-  * Google Nexus 7 - Android 4.4.4
-  * Google Nexus 4 - Android 6.0
-  * Google Nexus 5 - Android 7.1.1
-* It’s allowed to use external libraries (is possible to use for example **Picasso** and/or **Volley**)
+* It must be tested at least in the following device’s emulators (use native Android emulators to run your tests):
+  * Google Pixel 2 - API 21
+  * Google Pixel 3 - API 29
+* It’s allowed to use external libraries (is possible to use for example **Retrofit**, **Picasso** and/or **Volley**)
 
 ## Implementation
 
@@ -56,7 +53,7 @@ It was built using 3 parts:
 
 The combination of these three parts gives us a final URL of `http://image.tmdb.org/t/p/w185/n/BNZadXqJSdt05SHLqgT0HuC5Gm.jpg`
 
-This is also explained explicitly in the API documentation in [/configuration](https://themoviedb.docs.apiary.io/#reference).
+This is also explained explicitly in the API documentation in [images](https://developers.themoviedb.org/3/getting-started/images).
 
 ## Extras
 
@@ -80,6 +77,6 @@ This is also explained explicitly in the API documentation in [/configuration](h
 
 You have two options:
 
-1) Create a _pull request_ to our [__public__ repository](https://gitlab.itexico.com/technical_exercises_mobile/Android_Native). Note that your *fork* will be public for anyone to see.
+1) Send a zip file with your proyect contents to your itexico recruiter.
 
-2) In case you prefer some privacy, create a repository with the name **Android_native_exercise** in your Gitlab, GitHub or Bitbucket account, add the user @darkgeat(Gitlab) or @giovas17(Github) as a collaborator (read-only access is enough) and send an email to **fcerda@itexico.net** to let us know.
+2) Create a repository with the name **Android_native_exercise** in your Gitlab, GitHub or Bitbucket account, add the user @rdelgado1(Gitlab), @RaulDelgado-dev(Github) or @rdelgado-dev(bitbucket) as a collaborator (read-only access is enough) and send an email to let us know.
