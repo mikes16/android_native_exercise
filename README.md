@@ -20,9 +20,12 @@ Create an Android app that shows a list of movies with the next especifications
 - Allow at least support for two languages (English and Spanish)
 - The app **must** use native controls and icons suggested by Google for Android development
 
+## Duration
+Feel free to time box your implementation to only a few hours, but don’t spend more than a day on this (incomplete implementations will still be considered).
+
 ## Requirements
 
-* You must use Java and/or Kotlin
+* Kotlin preferred, Java acceptable
 * Your app must work in the latest version of Android
 * It must be tested at least in the following device’s emulators (use native Android emulators to run your tests):
   * Google Pixel 2 - API 21
@@ -55,14 +58,19 @@ The combination of these three parts gives us a final URL of `http://image.tmdb.
 
 This is also explained explicitly in the API documentation in [images](https://developers.themoviedb.org/3/getting-started/images).
 
+## Tips
+* Choose and implement an architecture design pattern. 
+* Keep you code clean (imports, non informative comments, etc...)
+* Comment your code, is important for us to know what's the reason behind your way of doing things.
+* Create a complete, polished experience
+
+
 ## Extras
 
 * Improve UI/UX for the app
 * Handle error scenarios (no connectivity, server errors)
 * Loading feedback
-* Parallax effect on header scroll
-* Transform the action bar in a opaque color during scroll
-* Automated tests
+* Unit Test / Automated Test
 * Different layout for tablet or landscape orientation
 
 # Mockups phone
@@ -77,6 +85,14 @@ This is also explained explicitly in the API documentation in [images](https://d
 
 You have two options:
 
-1) Send a zip file with your proyect contents to your itexico recruiter.
+1) Create a repository with the name **Android_native_exercise** in your Gitlab, GitHub or Bitbucket account, add the user @rdelgado1(Gitlab), @RaulDelgado-dev(Github) or @rdelgado-dev(bitbucket) as a collaborator (read-only access is enough) .
 
-2) Create a repository with the name **Android_native_exercise** in your Gitlab, GitHub or Bitbucket account, add the user @rdelgado1(Gitlab), @RaulDelgado-dev(Github) or @rdelgado-dev(bitbucket) as a collaborator (read-only access is enough) and send an email to let us know.
+2) Send a zip file with your proyect contents to rdelgado@itexico.com and/or your itexico recruiter.
+
+Once you are done, please let us know by email (rdelgado@itexico.com) and include these follow-up questions. It will help us to review the test.
+1) How long did you spend on this?
+2) Did you complete your implementation?
+3) What would you have added if you had more time?
+4) What was the most difficult part of the app?
+5) What was your favorite part of the app?
+6) Is there anything else you’d like to add?
