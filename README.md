@@ -85,7 +85,7 @@ This is also explained explicitly in the API documentation in [images](https://d
 
 You have two options:
 
-1) Create a repository with the name **Android_native_exercise** in your Gitlab, GitHub or Bitbucket account, add the user @rdelgado-Improving(Gitlab), @rdelgado-improving(Github) or @rdelgado-improving(bitbucket) as a collaborator (read-only access is enough) .
+1) Create a repository with the name **Android_native_exercise** in your Gitlab, GitHub or Bitbucket account, add the user @rdelgado-improving(Gitlab), @rdelgado-improving(Github) or @rdelgado-improving(bitbucket) as a collaborator (read-only access is enough) .
 
 2) Send a zip file with your proyect contents to raul.delgado@improving.com and/or your Improving recruiter.
 
