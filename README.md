@@ -89,7 +89,7 @@ You have two options:
 
 2) Send a zip file with your proyect contents to raul.delgado@improving.com and/or your Improving recruiter.
 
-Once you are done, please let us know by email ( raul.delgado@improving.com and/or your Improving recruiter) and include these follow-up questions. It will help us to review the test.
+Once you are done, please let us know by email (raul.delgado@improving.com and/or your Improving recruiter) and include these follow-up questions. It will help us to review the test.
 
 1) How long did you spend on this?
 2) Did you complete your implementation?
