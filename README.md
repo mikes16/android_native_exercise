@@ -28,8 +28,8 @@ Feel free to time box your implementation to only a few hours, but don’t spend
 * Kotlin preferred, Java acceptable
 * Your app must work in the latest version of Android
 * It must be tested at least in the following device’s emulators (use native Android emulators to run your tests):
-  * Google Pixel 2 - API 21
-  * Google Pixel 3 - API 29
+  * Google Pixel 6 - API 30
+  * Google Pixel 7 - API 33
 * It’s allowed to use external libraries (is possible to use for example **Retrofit**, **Picasso** and/or **Volley**)
 
 ## Implementation
@@ -62,7 +62,7 @@ This is also explained explicitly in the API documentation in [images](https://d
 * Choose and implement an architecture design pattern. 
 * Keep you code clean (imports, non informative comments, etc...)
 * Comment your code, is important for us to know what's the reason behind your way of doing things.
-* Create a complete, polished experience
+* Create a complete, polished experience.
 
 
 ## Extras
@@ -85,11 +85,12 @@ This is also explained explicitly in the API documentation in [images](https://d
 
 You have two options:
 
-1) Create a repository with the name **Android_native_exercise** in your Gitlab, GitHub or Bitbucket account, add the user @rdelgado-improving(Gitlab), @rdelgado-improving(Github) or @rdelgado-improving(bitbucket) as a collaborator (read-only access is enough) .
+1) Create a repository with the name **Android_native_exercise** in your Gitlab, GitHub or Bitbucket account, add the user @rdelgado-improving(Gitlab), @rdelgado-improving(Github) or @rdelgado-improving(bitbucket) as a collaborator (read-only access is enough).
 
 2) Send a zip file with your proyect contents to raul.delgado@improving.com and/or your Improving recruiter.
 
-Once you are done, please let us know by email (raul.delgado@improving.com) and include these follow-up questions. It will help us to review the test.
+Once you are done, please let us know by email ( raul.delgado@improving.com and/or your Improving recruiter) and include these follow-up questions. It will help us to review the test.
+
 1) How long did you spend on this?
 2) Did you complete your implementation?
 3) What would you have added if you had more time?
