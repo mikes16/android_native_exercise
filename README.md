@@ -18,18 +18,18 @@ Create an Android app that shows a list of movies with the next especifications
     * User rating or rating (API)
     * Release date
 - Allow at least support for two languages (English and Spanish)
-- The app **must** use native controls and icons suggested by Google for Android development
+- The app **must** use native controls and icons suggested by Material Design
 
 ## Duration
 Feel free to time box your implementation to only a few hours, but don’t spend more than a day on this (incomplete implementations will still be considered).
 
 ## Requirements
 
-* Kotlin preferred, Java acceptable
+* Kotlin only (Java is not accepted)
 * Your app must work in the latest version of Android
 * It must be tested at least in the following device’s emulators (use native Android emulators to run your tests):
-  * Google Pixel 6 - API 30
-  * Google Pixel 7 - API 33
+  * Google Pixel 10 - API 36
+  * Google Pixel 11 - API 37
 * It’s allowed to use external libraries (is possible to use for example **Retrofit**, **Picasso** and/or **Volley**)
 
 ## Implementation
