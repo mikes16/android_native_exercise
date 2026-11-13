@@ -72,6 +72,7 @@ This is also explained explicitly in the API documentation in [images](https://d
 * Loading feedback
 * Unit Test / Automated Test
 * Different layout for tablet or landscape orientation
+* Upload your AI skills used in this app (if any)
 
 # Mockups phone
 
@@ -91,9 +92,7 @@ You have two options:
 
 Once you are done, please let us know by email (raul.delgado@improving.com and/or your Improving recruiter) and include these follow-up questions. It will help us to review the test.
 
-1) How long did you spend on this?
-2) Did you complete your implementation?
-3) What would you have added if you had more time?
-4) What was the most difficult part of the app?
-5) What was your favorite part of the app?
-6) Is there anything else you’d like to add?
+1) How long did you spend on this? (LLM time does not count, only human time)
+2) What was the most difficult and the most fun part of the app?
+3) What was your approach to developing this app? (be brief)
+4) How much $ did you spend in AI budget? (if any)
