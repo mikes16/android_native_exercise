@@ -63,6 +63,7 @@ This is also explained explicitly in the API documentation in [images](https://d
 * Keep you code clean (imports, non informative comments, etc...)
 * Comment your code, is important for us to know what's the reason behind your way of doing things.
 * Create a complete, polished experience.
+* Upload your AI skills used in this app (if any)
 
 
 ## Extras
@@ -72,7 +73,6 @@ This is also explained explicitly in the API documentation in [images](https://d
 * Loading feedback
 * Unit Test / Automated Test
 * Different layout for tablet or landscape orientation
-* Upload your AI skills used in this app (if any)
 
 # Mockups phone
 
