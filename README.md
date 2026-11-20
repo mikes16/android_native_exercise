@@ -84,15 +84,27 @@ This is also explained explicitly in the API documentation in [images](https://d
 
 ## Submission
 
-You have two options:
+Choose one submission option.
 
-1) Create a repository with the name **Android_native_exercise** in your Gitlab, GitHub or Bitbucket account, add the user @rdelgado-improving (Gitlab), https://github.com/RaulDelimproving (Github) or raul.delgado@improving.com (bitbucket) as a collaborator (read-only access is enough).
+### Option 1 — Share a repository
 
-2) Send a zip file with your proyect contents to raul.delgado@improving.com and/or your Improving recruiter.
+Create a repository named `Android_native_exercise` on GitLab, GitHub, or Bitbucket. Invite both improving reviewers using the accounts for your chosen platform. Read-only access is enough.
 
-Once you are done, please let us know by email (raul.delgado@improving.com and/or your Improving recruiter) and include these follow-up questions. It will help us to review the test.
+| Platform | Raul Delgado | Jesus Jimenez |
+| --- | --- | --- |
+| GitLab | `@rdelgado-improving` | `@jjimenez-improving` |
+| GitHub | `@RaulDelimproving` | `@jjimenez-improving` |
+| Bitbucket | `raul.delgado@improving.com` | `jesus.jimenez@improving.com` |
 
-1) How long did you spend on this? (LLM time does not count, only human time)
-2) What was the most difficult and the most fun part of the app?
-3) What was your approach to developing this app? (be brief)
-4) How much $ did you spend in AI budget? (if any)
+### Option 2 — Email a ZIP file
+
+Compress the project contents into a ZIP file and email it to `raul.delgado@improving.com`, `jesus.jimenez@improving.com`, and your Improving recruiter.
+
+### Follow-up
+
+When you submit, email Improving reviewers Raul Delgado (`raul.delgado@improving.com`), Jesus Jimenez (`jesus.jimenez@improving.com`), and your Improving recruiter. Include your answers to these questions. If you submit by ZIP, you can include the answers in the same email.
+
+1. How much time did you spend on the exercise? Count only your own time and exclude LLM processing time.
+2. Which parts of building the app were the most difficult and the most fun?
+3. What was your approach to developing the app? Keep your answer brief.
+4. How much did you spend on AI tools for this exercise, if anything?
