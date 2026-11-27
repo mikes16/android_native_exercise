@@ -1,5 +1,6 @@
 package com.itexico.android_native.feature.moviedetail.data
 
+import com.itexico.android_native.core.network.image.TmdbImageUrls
 import com.itexico.android_native.feature.moviedetail.data.mapper.toDomain
 import com.itexico.android_native.feature.moviedetail.data.remote.dto.MovieDetailDto
 import java.io.File
@@ -14,6 +15,9 @@ import kotlinx.serialization.json.Json
  */
 class MockMovieDetailJsonTest {
 
+    // 1.5x density: posters resolve to w342, the size these expectations use.
+    private val imageUrls = TmdbImageUrls(screenDensity = 1.5f)
+
     private val json = Json { ignoreUnknownKeys = true }
 
     @Test
@@ -21,7 +25,7 @@ class MockMovieDetailJsonTest {
         // Local unit tests run with the module folder as working directory.
         val content = File("src/main/assets/mock/moviedetail/movies.json").readText()
 
-        val movies = json.decodeFromString<List<MovieDetailDto>>(content).map { it.toDomain() }
+        val movies = json.decodeFromString<List<MovieDetailDto>>(content).map { it.toDomain(imageUrls) }
 
         assertTrue(movies.isNotEmpty())
         assertTrue(movies.map { it.id }.toSet().size == movies.size, "Duplicated ids in the mock")

@@ -1,6 +1,7 @@
 import java.util.Properties
 
-// HTTP stack shared by the features: Retrofit/OkHttp setup, TMDB configuration and error mapping.
+// HTTP stack shared by the features: OkHttp/Retrofit setup, the Coil image loader, TMDB
+// configuration (API key, image URLs) and error mapping.
 plugins {
     alias(libs.plugins.popmovies.android.library)
     alias(libs.plugins.popmovies.hilt)
@@ -38,8 +39,16 @@ dependencies {
     api(libs.okhttp)
     api(libs.retrofit)
 
+    implementation(libs.coil)
+    implementation(libs.coil.network.okhttp)
     implementation(libs.okhttp.logging.interceptor)
     implementation(libs.retrofit.converter.kotlinx.serialization)
 
     testImplementation(libs.kotlinx.coroutines.test)
+
+    constraints {
+        // Coil brings lifecycle-runtime 2.9; align it with the version the rest of the app uses,
+        // whose lint checks are compatible with the current Android Gradle Plugin.
+        implementation(libs.androidx.lifecycle.runtime)
+    }
 }

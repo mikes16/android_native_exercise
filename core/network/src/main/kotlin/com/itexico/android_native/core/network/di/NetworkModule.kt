@@ -18,8 +18,9 @@ import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 
 /**
- * Provides a single Retrofit instance. Each feature creates its own service interface from it,
- * so endpoints stay inside the feature that uses them.
+ * Provides the HTTP stack: a base OkHttp client shared by every HTTP user, the TMDB client derived
+ * from it, and a single Retrofit instance. Each feature creates its own service interface from
+ * Retrofit, so endpoints stay inside the feature that uses them.
  */
 @Module
 @InstallIn(SingletonComponent::class)
@@ -44,10 +45,22 @@ internal object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(config: TmdbConfig): OkHttpClient =
+    @BaseHttpClient
+    fun provideBaseOkHttpClient(): OkHttpClient =
         OkHttpClient.Builder()
             .connectTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS)
             .readTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            .build()
+
+    @Provides
+    @Singleton
+    @TmdbHttpClient
+    fun provideTmdbOkHttpClient(
+        @BaseHttpClient baseClient: OkHttpClient,
+        config: TmdbConfig,
+    ): OkHttpClient =
+        // newBuilder() shares the base client's connection and thread pools.
+        baseClient.newBuilder()
             .addInterceptor(ApiKeyInterceptor(config.apiKey))
             .addInterceptor(LanguageInterceptor())
             .apply {
@@ -65,7 +78,11 @@ internal object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideRetrofit(config: TmdbConfig, okHttpClient: OkHttpClient, json: Json): Retrofit =
+    fun provideRetrofit(
+        config: TmdbConfig,
+        @TmdbHttpClient okHttpClient: OkHttpClient,
+        json: Json,
+    ): Retrofit =
         Retrofit.Builder()
             .baseUrl(config.baseUrl)
             .client(okHttpClient)

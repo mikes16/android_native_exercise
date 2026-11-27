@@ -2,6 +2,7 @@ package com.itexico.android_native.feature.movies.data
 
 import com.itexico.android_native.core.common.result.AppError
 import com.itexico.android_native.core.common.result.AppResult
+import com.itexico.android_native.core.network.image.TmdbImageUrls
 import com.itexico.android_native.feature.movies.data.datasource.MoviesDataSource
 import com.itexico.android_native.feature.movies.data.remote.dto.MovieDto
 import com.itexico.android_native.feature.movies.data.remote.dto.MoviesPageDto
@@ -17,6 +18,9 @@ import kotlinx.coroutines.test.runTest
 
 class MoviesRepositoryImplTest {
 
+    // 1.5x density: posters resolve to w342, the size these expectations use.
+    private val imageUrls = TmdbImageUrls(screenDensity = 1.5f)
+
     @Test
     fun `returns the mapped page from the data source`() = runTest {
         val dataSource = object : MoviesDataSource {
@@ -27,7 +31,7 @@ class MoviesRepositoryImplTest {
             )
         }
 
-        val result = MoviesRepositoryImpl(dataSource).getMovies(SortOrder.TOP_RATED, page = 2)
+        val result = MoviesRepositoryImpl(dataSource, imageUrls).getMovies(SortOrder.TOP_RATED, page = 2)
 
         val page = assertIs<AppResult.Success<MoviesPage>>(result).data
         assertEquals(
@@ -52,7 +56,7 @@ class MoviesRepositoryImplTest {
             }
         }
 
-        MoviesRepositoryImpl(dataSource).getMovies(SortOrder.TOP_RATED, page = 4)
+        MoviesRepositoryImpl(dataSource, imageUrls).getMovies(SortOrder.TOP_RATED, page = 4)
 
         assertEquals(listOf(SortOrder.TOP_RATED to 4), requests)
     }
@@ -64,7 +68,7 @@ class MoviesRepositoryImplTest {
                 throw IOException("offline")
         }
 
-        val result = MoviesRepositoryImpl(dataSource).getMovies(SortOrder.POPULAR, page = 1)
+        val result = MoviesRepositoryImpl(dataSource, imageUrls).getMovies(SortOrder.POPULAR, page = 1)
 
         assertEquals(AppResult.Failure(AppError.NoConnection), result)
     }

@@ -37,6 +37,7 @@ dependencies {
     implementation(projects.feature.movies)
 
     implementation(libs.androidx.activity.compose)
+    implementation(libs.coil)
     implementation(libs.androidx.compose.material3.adaptive)
     implementation(libs.androidx.compose.material3.adaptive.navigation3)
     implementation(libs.androidx.core.ktx)

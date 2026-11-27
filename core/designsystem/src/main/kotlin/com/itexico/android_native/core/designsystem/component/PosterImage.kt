@@ -17,13 +17,11 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import coil3.compose.LocalPlatformContext
-import coil3.request.ImageRequest
-import coil3.request.crossfade
 import com.itexico.android_native.core.designsystem.icon.PopMoviesIcons
 
 /**
- * Loads a remote image with Coil (Compose-first, coroutine based, memory + disk cache).
+ * Loads a remote image with Coil (Compose-first, coroutine based, memory + disk cache). The
+ * loader and its caches are configured once for the whole app in `core:network`.
  *
  * A movie icon is drawn behind the image: it acts as placeholder while loading and as fallback
  * when the movie has no image or the download fails, so the layout never shows an empty hole.
@@ -63,10 +61,7 @@ fun PosterImage(
         }
         if (url != null) {
             AsyncImage(
-                model = ImageRequest.Builder(LocalPlatformContext.current)
-                    .data(url)
-                    .crossfade(true)
-                    .build(),
+                model = url,
                 contentDescription = null,
                 contentScale = contentScale,
                 modifier = Modifier.fillMaxSize(),

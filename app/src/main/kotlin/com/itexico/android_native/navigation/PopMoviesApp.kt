@@ -9,7 +9,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.material3.adaptive.layout.calculatePaneScaffoldDirective
 import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy
 import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
@@ -59,7 +59,7 @@ fun PopMoviesApp(modifier: Modifier = Modifier) {
     // Saved across configuration changes and process death (the keys are @Serializable).
     val backStack = rememberNavBackStack(MoviesNavKey)
 
-    val directive = calculatePaneScaffoldDirective(currentWindowAdaptiveInfo())
+    val directive = calculatePaneScaffoldDirective(currentWindowAdaptiveInfoV2())
     val isTwoPane = directive.maxHorizontalPartitions > 1
     val listDetailStrategy = rememberListDetailSceneStrategy<NavKey>(directive = directive)
     // In a single pane every destination is its own scene, so moving between them runs the
