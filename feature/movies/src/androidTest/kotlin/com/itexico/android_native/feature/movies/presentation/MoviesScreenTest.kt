@@ -9,7 +9,6 @@ import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.itexico.android_native.core.common.result.AppError
-import com.itexico.android_native.core.designsystem.component.LOADING_STATE_TEST_TAG
 import com.itexico.android_native.core.designsystem.theme.PopMoviesTheme
 import com.itexico.android_native.feature.movies.R
 import com.itexico.android_native.feature.movies.domain.model.Movie
@@ -40,7 +39,7 @@ class MoviesScreenTest {
                 MoviesScreen(
                     uiState = uiState,
                     selectedMovieId = null,
-                    onMovieClick = { clickedMovieId = it },
+                    onMovieClick = { clickedMovieId = it.id },
                     onSortOrderSelected = { selectedSortOrder = it },
                     onRetry = { retries++ },
                     onRefresh = {},
@@ -56,7 +55,7 @@ class MoviesScreenTest {
     fun showsLoadingWhileTheFirstPageLoads() {
         setScreen(MoviesUiState(firstPageStatus = LoadStatus.Loading))
 
-        composeRule.onNodeWithTag(LOADING_STATE_TEST_TAG).assertIsDisplayed()
+        composeRule.onNodeWithTag(MOVIES_LOADING_TEST_TAG).assertIsDisplayed()
     }
 
     @Test
@@ -85,7 +84,7 @@ class MoviesScreenTest {
     }
 
     @Test
-    fun theSortMenuChangesTheOrder() {
+    fun theSortSelectorChangesTheOrder() {
         setScreen(
             MoviesUiState(
                 sortOrder = SortOrder.POPULAR,
@@ -94,7 +93,6 @@ class MoviesScreenTest {
             ),
         )
 
-        composeRule.onNodeWithContentDescription(context.getString(R.string.movies_sort_by)).performClick()
         composeRule.onNodeWithText(context.getString(R.string.movies_sort_top_rated)).performClick()
 
         assertEquals(SortOrder.TOP_RATED, selectedSortOrder)

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="moviedetail_title">Detalle de la película</string>
     <string name="moviedetail_back">Regresar</string>
     <string name="moviedetail_poster_description">Póster de %1$s</string>
     <string name="moviedetail_release_date_label">Fecha de estreno</string>
@@ -8,7 +7,6 @@
     <string name="moviedetail_runtime_hours_minutes">%1$d h %2$d min</string>
     <string name="moviedetail_runtime_minutes">%1$d min</string>
     <string name="moviedetail_unknown">Desconocida</string>
-    <string name="moviedetail_rating_value">%1$s/10</string>
     <string name="moviedetail_rating_description">Calificación de usuarios: %1$s de 10, %2$s</string>
     <plurals name="moviedetail_votes">
         <item quantity="one">%1$s voto</item>
@@ -18,4 +16,7 @@
     <string name="moviedetail_original_title">Título original</string>
     <string name="moviedetail_synopsis">Sinopsis</string>
     <string name="moviedetail_synopsis_empty">Sinopsis no disponible.</string>
+    <string name="moviedetail_loading">Cargando detalles</string>
+    <string name="moviedetail_user_score">Calificación de usuarios</string>
+    <string name="moviedetail_details">Detalles</string>
 </resources>

@@ -11,11 +11,9 @@ import com.itexico.android_native.core.designsystem.R
 object PopMoviesIcons {
     @DrawableRes val ArrowBack = R.drawable.ds_ic_arrow_back
     @DrawableRes val Calendar = R.drawable.ds_ic_calendar
-    @DrawableRes val Check = R.drawable.ds_ic_check
     @DrawableRes val CloudOff = R.drawable.ds_ic_cloud_off
     @DrawableRes val Error = R.drawable.ds_ic_error
     @DrawableRes val Movie = R.drawable.ds_ic_movie
     @DrawableRes val Schedule = R.drawable.ds_ic_schedule
-    @DrawableRes val Sort = R.drawable.ds_ic_sort
     @DrawableRes val Star = R.drawable.ds_ic_star
 }

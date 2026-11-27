@@ -1,30 +1,40 @@
 package com.itexico.android_native.feature.moviedetail.presentation.component
 
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.itexico.android_native.core.designsystem.icon.PopMoviesIcons
+
+private const val MAX_RATING = 10f
+private const val GAUGE_FILL_DURATION_MS = 900
 
 /**
- * Icon + value, e.g. the release date. The icon replaces a visible label, so screen readers get
- * "[label]: [value]" instead of just the value.
+ * Icon, label and value, e.g. the release date. Read by screen readers as "[label]: [value]".
  */
 @Composable
 internal fun InfoRow(
@@ -36,49 +46,81 @@ internal fun InfoRow(
     Row(
         modifier = modifier.clearAndSetSemantics { contentDescription = "$label: $value" },
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Icon(
-            painter = painterResource(icon),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(20.dp),
-        )
-        Text(text = value, style = MaterialTheme.typography.titleMedium)
+        Surface(shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer) {
+            Icon(
+                painter = painterResource(icon),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                modifier = Modifier
+                    .padding(8.dp)
+                    .size(20.dp),
+            )
+        }
+        Column {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(text = value, style = MaterialTheme.typography.bodyLarge)
+        }
     }
 }
 
-/** Big rating with the number of votes below it, read as a single sentence by screen readers. */
+/**
+ * User rating as a circular gauge next to the number of votes, read as a single sentence by
+ * screen readers ([accessibilityDescription]).
+ */
 @Composable
-internal fun RatingInfo(
+internal fun RatingSummary(
+    voteAverage: Double,
     rating: String,
+    label: String,
     votes: String,
     accessibilityDescription: String,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier.clearAndSetSemantics { contentDescription = accessibilityDescription }) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                painter = painterResource(PopMoviesIcons.Star),
-                contentDescription = null,
-                tint = StarColor,
-                modifier = Modifier.size(24.dp),
-            )
+    Row(
+        modifier = modifier.clearAndSetSemantics { contentDescription = accessibilityDescription },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        RatingGauge(voteAverage = voteAverage, rating = rating)
+        Column {
+            Text(text = label, style = MaterialTheme.typography.titleMedium)
             Text(
-                text = rating,
-                style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.padding(start = 4.dp),
+                text = votes,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        Text(
-            text = votes,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
 }
 
-/** Titled block of the detail screen (original title, synopsis). */
+/** Ring that fills up to the rating when it first appears, with the rating in the middle. */
+@Composable
+private fun RatingGauge(voteAverage: Double, rating: String) {
+    val target = (voteAverage.toFloat() / MAX_RATING).coerceIn(0f, 1f)
+    val progress = remember { Animatable(0f) }
+    LaunchedEffect(target) {
+        progress.animateTo(target, tween(GAUGE_FILL_DURATION_MS, easing = FastOutSlowInEasing))
+    }
+    Box(modifier = Modifier.size(64.dp), contentAlignment = Alignment.Center) {
+        CircularProgressIndicator(
+            progress = { progress.value },
+            modifier = Modifier.fillMaxSize(),
+            color = MaterialTheme.colorScheme.primary,
+            trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+            strokeWidth = 6.dp,
+            strokeCap = StrokeCap.Round,
+        )
+        Text(text = rating, style = MaterialTheme.typography.titleMedium)
+    }
+}
+
+/** Titled block of the detail screen (synopsis, details). */
 @Composable
 internal fun DetailSection(
     title: String,
@@ -86,13 +128,12 @@ internal fun DetailSection(
     content: @Composable () -> Unit,
 ) {
     Column(
-        modifier = modifier.padding(horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
             text = title,
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.primary,
+            style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.semantics { heading() },
         )
         content()
@@ -104,16 +145,14 @@ internal fun DetailSection(
 internal fun GenreTag(name: String, modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier,
-        shape = MaterialTheme.shapes.small,
+        shape = CircleShape,
         color = MaterialTheme.colorScheme.secondaryContainer,
     ) {
         Text(
             text = name,
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSecondaryContainer,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
         )
     }
 }
-
-private val StarColor = Color(0xFFFFC107)

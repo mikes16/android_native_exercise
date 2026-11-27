@@ -18,17 +18,22 @@ data object MoviesNavKey : NavKey
  * Registers the movie grid in the host's navigation graph.
  *
  * The feature does not know what happens when a movie is clicked: the host decides through
- * [onMovieClick]. That is what keeps this module independent from the detail feature.
+ * [onMovieClick]. That is what keeps this module independent from the detail feature. Besides the
+ * id, the click reports the title and poster the grid already shows, so the next screen can draw
+ * them right away (and animate the poster) while it loads the rest.
  *
  * @param selectedMovieId movie currently shown next to the grid (two-pane layouts), highlighted.
  * @param metadata scene metadata chosen by the host, e.g. to place the grid in a list pane.
  */
 fun EntryProviderScope<NavKey>.moviesEntry(
-    onMovieClick: (movieId: Int) -> Unit,
+    onMovieClick: (movieId: Int, title: String, posterUrl: String?) -> Unit,
     selectedMovieId: () -> Int? = { null },
     metadata: Map<String, Any> = emptyMap(),
 ) {
     entry<MoviesNavKey>(metadata = metadata) {
-        MoviesRoute(onMovieClick = onMovieClick, selectedMovieId = selectedMovieId())
+        MoviesRoute(
+            onMovieClick = { movie -> onMovieClick(movie.id, movie.title, movie.posterUrl) },
+            selectedMovieId = selectedMovieId(),
+        )
     }
 }

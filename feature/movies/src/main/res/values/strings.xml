@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="movies_title" translatable="false">Pop Movies</string>
-    <string name="movies_sort_by">Sort by</string>
+    <string name="movies_loading">Loading movies</string>
     <string name="movies_sort_popular">Most popular</string>
     <string name="movies_sort_top_rated">Top rated</string>
     <string name="movies_rating_description">Rating %1$s out of 10</string>

@@ -12,7 +12,7 @@ import androidx.compose.ui.platform.LocalContext
  * Material 3 theme of the app. Follows the system light/dark setting.
  *
  * Dynamic color (wallpaper based, Android 12+) is supported but off by default so the app keeps
- * the brand colors from the mockups on every device.
+ * its amber brand palette on every device.
  */
 @Composable
 fun PopMoviesTheme(
@@ -31,6 +31,7 @@ fun PopMoviesTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
+        typography = PopMoviesTypography,
         content = content,
     )
 }

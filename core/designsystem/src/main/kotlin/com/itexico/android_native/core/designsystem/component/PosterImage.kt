@@ -30,6 +30,9 @@ import com.itexico.android_native.core.designsystem.icon.PopMoviesIcons
  *
  * The description is set on the container rather than on the image, so screen readers announce it
  * in every state: loading, loaded, missing or failed.
+ *
+ * @param showPlaceholder false to draw nothing until the image arrives, e.g. when it is layered on
+ * top of another image that should stay visible meanwhile.
  */
 @Composable
 fun PosterImage(
@@ -37,10 +40,11 @@ fun PosterImage(
     contentDescription: String?,
     modifier: Modifier = Modifier,
     contentScale: ContentScale = ContentScale.Crop,
+    showPlaceholder: Boolean = true,
 ) {
     Box(
         modifier = modifier
-            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .then(if (showPlaceholder) Modifier.background(MaterialTheme.colorScheme.surfaceVariant) else Modifier)
             .semantics {
                 if (contentDescription != null) {
                     this.contentDescription = contentDescription
@@ -49,12 +53,14 @@ fun PosterImage(
             },
         contentAlignment = Alignment.Center,
     ) {
-        Icon(
-            painter = painterResource(PopMoviesIcons.Movie),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
-            modifier = Modifier.size(40.dp),
-        )
+        if (showPlaceholder) {
+            Icon(
+                painter = painterResource(PopMoviesIcons.Movie),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                modifier = Modifier.size(40.dp),
+            )
+        }
         if (url != null) {
             AsyncImage(
                 model = ImageRequest.Builder(LocalPlatformContext.current)

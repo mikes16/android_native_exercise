@@ -26,18 +26,24 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.itexico.android_native.core.designsystem.animation.MoviePosterSharedKey
+import com.itexico.android_native.core.designsystem.animation.SharedElement
 import com.itexico.android_native.core.designsystem.component.PosterImage
 import com.itexico.android_native.core.designsystem.icon.PopMoviesIcons
 import com.itexico.android_native.core.designsystem.theme.PopMoviesTheme
+import com.itexico.android_native.core.designsystem.theme.RatingStarColor
 import com.itexico.android_native.feature.movies.R
 import com.itexico.android_native.feature.movies.domain.model.Movie
 
 /** Aspect ratio of TMDB posters (2:3). */
-private const val POSTER_ASPECT_RATIO = 2f / 3f
+internal const val POSTER_ASPECT_RATIO = 2f / 3f
 
 /**
  * A poster in the grid. In two-pane layouts the movie shown in the detail pane is [isSelected]
- * and gets a highlighted border, as in the tablet mockup.
+ * and gets a highlighted border.
+ *
+ * The poster is a shared element: when the movie is opened it flies to its place in the detail
+ * screen, and back when the user returns.
  */
 @Composable
 internal fun MoviePosterCard(
@@ -46,19 +52,23 @@ internal fun MoviePosterCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val shape = MaterialTheme.shapes.medium
     Card(
         onClick = onClick,
         modifier = modifier,
+        shape = shape,
         border = if (isSelected) BorderStroke(3.dp, MaterialTheme.colorScheme.primary) else null,
     ) {
         Box {
-            PosterImage(
-                url = movie.posterUrl,
-                contentDescription = movie.title,
+            SharedElement(
+                key = MoviePosterSharedKey(movie.id),
+                clipShape = shape,
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(POSTER_ASPECT_RATIO),
-            )
+            ) {
+                PosterImage(url = movie.posterUrl, contentDescription = movie.title)
+            }
             // Without a poster nothing tells the movies apart, so the title is drawn instead. It is
             // hidden from screen readers because the poster description already says it.
             if (movie.posterUrl == null) {
@@ -78,7 +88,7 @@ internal fun MoviePosterCard(
                 voteAverage = movie.voteAverage,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
-                    .padding(6.dp),
+                    .padding(8.dp),
             )
         }
     }
@@ -94,26 +104,24 @@ private fun RatingBadge(voteAverage: Double, modifier: Modifier = Modifier) {
         modifier = modifier
             .clearAndSetSemantics { contentDescription = description }
             // Fixed dark scrim: the badge sits on top of arbitrary poster artwork in both themes.
-            .background(Color.Black.copy(alpha = 0.65f), RoundedCornerShape(8.dp))
-            .padding(horizontal = 6.dp, vertical = 2.dp),
+            .background(Color.Black.copy(alpha = 0.6f), RoundedCornerShape(50))
+            .padding(horizontal = 8.dp, vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             painter = painterResource(PopMoviesIcons.Star),
             contentDescription = null,
-            tint = StarColor,
+            tint = RatingStarColor,
             modifier = Modifier.size(14.dp),
         )
         Text(
             text = rating,
             style = MaterialTheme.typography.labelMedium,
             color = Color.White,
-            modifier = Modifier.padding(start = 2.dp),
+            modifier = Modifier.padding(start = 3.dp),
         )
     }
 }
-
-private val StarColor = Color(0xFFFFC107)
 
 @Preview
 @Composable

@@ -48,6 +48,7 @@ class MovieDetailScreenTest {
         composeRule.setContent {
             PopMoviesTheme {
                 MovieDetailScreen(
+                    movieId = movie.id,
                     uiState = uiState,
                     onBack = { backPresses++ },
                     onRetry = { retries++ },

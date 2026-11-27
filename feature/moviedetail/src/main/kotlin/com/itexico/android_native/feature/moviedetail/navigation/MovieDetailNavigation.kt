@@ -2,6 +2,7 @@ package com.itexico.android_native.feature.moviedetail.navigation
 
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
+import com.itexico.android_native.feature.moviedetail.presentation.MovieDetailPreview
 import com.itexico.android_native.feature.moviedetail.presentation.MovieDetailRoute
 import kotlinx.serialization.Serializable
 
@@ -10,11 +11,19 @@ import kotlinx.serialization.Serializable
  */
 
 /**
- * Destination of the detail screen. Only the id travels through navigation: the feature loads
- * the rest itself, so it never depends on the models of the screen that opened it.
+ * Destination of the detail screen. The id is all the feature needs: it loads the rest itself,
+ * so it never depends on the models of the screen that opened it.
+ *
+ * [title] and [posterUrl] are an optional preview of what the opener already shows. With them the
+ * detail draws the poster and title immediately, which is what lets the poster fly in with a
+ * shared element transition instead of appearing after the request finishes.
  */
 @Serializable
-data class MovieDetailNavKey(val movieId: Int) : NavKey
+data class MovieDetailNavKey(
+    val movieId: Int,
+    val title: String? = null,
+    val posterUrl: String? = null,
+) : NavKey
 
 /**
  * Registers the detail screen in the host's navigation graph.
@@ -27,6 +36,10 @@ fun EntryProviderScope<NavKey>.movieDetailEntry(
     metadata: Map<String, Any> = emptyMap(),
 ) {
     entry<MovieDetailNavKey>(metadata = metadata) { key ->
-        MovieDetailRoute(movieId = key.movieId, onBack = onBack)
+        MovieDetailRoute(
+            movieId = key.movieId,
+            preview = MovieDetailPreview(title = key.title, posterUrl = key.posterUrl),
+            onBack = onBack,
+        )
     }
 }

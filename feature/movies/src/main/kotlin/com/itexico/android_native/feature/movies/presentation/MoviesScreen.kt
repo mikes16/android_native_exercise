@@ -1,16 +1,24 @@
 package com.itexico.android_native.feature.movies.presentation
 
+import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -22,6 +30,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -35,38 +44,48 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.itexico.android_native.core.designsystem.component.EmptyState
 import com.itexico.android_native.core.designsystem.component.ErrorState
-import com.itexico.android_native.core.designsystem.component.LoadingState
+import com.itexico.android_native.core.designsystem.component.SkeletonBlock
 import com.itexico.android_native.core.designsystem.component.messageRes
 import com.itexico.android_native.core.designsystem.theme.PopMoviesTheme
 import com.itexico.android_native.feature.movies.R
 import com.itexico.android_native.feature.movies.domain.model.Movie
 import com.itexico.android_native.feature.movies.domain.model.SortOrder
 import com.itexico.android_native.feature.movies.presentation.component.MoviePosterCard
-import com.itexico.android_native.feature.movies.presentation.component.SortOrderMenu
+import com.itexico.android_native.feature.movies.presentation.component.POSTER_ASPECT_RATIO
+import com.itexico.android_native.feature.movies.presentation.component.SortOrderSelector
 import com.itexico.android_native.core.designsystem.R as DesignSystemR
 
 internal const val MOVIES_GRID_TEST_TAG = "movies_grid"
+internal const val MOVIES_LOADING_TEST_TAG = "movies_loading"
 
 /** Minimum poster width: 2 columns on phones in portrait, more in landscape and on tablets. */
 private val MinPosterWidth = 140.dp
+private val GridSpacing = 12.dp
+private val ScreenMargin = 16.dp
 
 /** How many items before the end the next page starts loading. */
 private const val LOAD_MORE_THRESHOLD = 6
 
+/** Enough placeholders to fill a large screen while the first page loads. */
+private const val SKELETON_ITEM_COUNT = 12
+
 /** Stateful entry point: connects the ViewModel to the stateless [MoviesScreen]. */
 @Composable
 internal fun MoviesRoute(
-    onMovieClick: (Int) -> Unit,
+    onMovieClick: (Movie) -> Unit,
     selectedMovieId: Int?,
     viewModel: MoviesViewModel = hiltViewModel(),
 ) {
@@ -94,7 +113,7 @@ internal fun MoviesRoute(
 internal fun MoviesScreen(
     uiState: MoviesUiState,
     selectedMovieId: Int?,
-    onMovieClick: (Int) -> Unit,
+    onMovieClick: (Movie) -> Unit,
     onSortOrderSelected: (SortOrder) -> Unit,
     onRetry: () -> Unit,
     onRefresh: () -> Unit,
@@ -125,40 +144,62 @@ internal fun MoviesScreen(
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { innerPadding ->
-        val firstPageStatus = uiState.firstPageStatus
-        when {
-            uiState.movies.isNotEmpty() -> PullToRefreshBox(
-                isRefreshing = uiState.isRefreshing,
-                onRefresh = onRefresh,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(top = innerPadding.calculateTopPadding()),
-            ) {
-                MoviesGrid(
-                    movies = uiState.movies,
-                    selectedMovieId = selectedMovieId,
-                    nextPageStatus = uiState.nextPageStatus,
-                    // Content draws behind the navigation bar (edge-to-edge) but stays reachable.
-                    contentPadding = innerPadding.withoutTop(extra = 8.dp),
-                    onMovieClick = onMovieClick,
-                    onLoadMore = onLoadMore,
-                    onRetryNextPage = onRetryNextPage,
+        // Content draws behind the navigation bar (edge-to-edge) but its last row stays reachable.
+        val gridPadding = innerPadding.toGridPadding()
+        // Cross-fading between skeleton, grid and error avoids abrupt jumps when the state changes.
+        Crossfade(targetState = uiState.content(), label = "movies content") { content ->
+            when (content) {
+                MoviesContent.Grid -> PullToRefreshBox(
+                    isRefreshing = uiState.isRefreshing,
+                    onRefresh = onRefresh,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(top = innerPadding.calculateTopPadding()),
+                ) {
+                    MoviesGrid(
+                        movies = uiState.movies,
+                        selectedMovieId = selectedMovieId,
+                        nextPageStatus = uiState.nextPageStatus,
+                        contentPadding = gridPadding,
+                        onMovieClick = onMovieClick,
+                        onLoadMore = onLoadMore,
+                        onRetryNextPage = onRetryNextPage,
+                    )
+                }
+                MoviesContent.Loading -> MoviesGridSkeleton(
+                    contentPadding = gridPadding,
+                    modifier = Modifier.padding(top = innerPadding.calculateTopPadding()),
+                )
+                MoviesContent.Error -> (uiState.firstPageStatus as? LoadStatus.Failed)?.let { failed ->
+                    ErrorState(
+                        error = failed.error,
+                        onRetry = onRetry,
+                        modifier = Modifier.padding(innerPadding),
+                    )
+                }
+                MoviesContent.Empty -> EmptyState(
+                    message = stringResource(R.string.movies_empty),
+                    modifier = Modifier.padding(innerPadding),
                 )
             }
-            firstPageStatus is LoadStatus.Failed -> ErrorState(
-                error = firstPageStatus.error,
-                onRetry = onRetry,
-                modifier = Modifier.padding(innerPadding),
-            )
-            firstPageStatus == LoadStatus.Loading -> LoadingState(Modifier.padding(innerPadding))
-            else -> EmptyState(
-                message = stringResource(R.string.movies_empty),
-                modifier = Modifier.padding(innerPadding),
-            )
         }
     }
 }
 
+/** Which of the mutually exclusive contents the screen shows below the top bar. */
+private enum class MoviesContent { Grid, Loading, Error, Empty }
+
+private fun MoviesUiState.content(): MoviesContent = when {
+    movies.isNotEmpty() -> MoviesContent.Grid
+    firstPageStatus is LoadStatus.Failed -> MoviesContent.Error
+    firstPageStatus == LoadStatus.Loading -> MoviesContent.Loading
+    else -> MoviesContent.Empty
+}
+
+/**
+ * Title plus the sort selector. The title scrolls away with the grid to leave more room for the
+ * posters, while the selector stays pinned so the order can be changed at any time.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun MoviesTopBar(
@@ -166,22 +207,33 @@ private fun MoviesTopBar(
     onSortOrderSelected: (SortOrder) -> Unit,
     scrollBehavior: TopAppBarScrollBehavior,
 ) {
-    TopAppBar(
-        title = {
-            Column {
-                Text(stringResource(R.string.movies_title))
-                Text(
-                    text = stringResource(sortOrder.labelRes),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        },
-        actions = {
-            SortOrderMenu(selected = sortOrder, onSortOrderSelected = onSortOrderSelected)
-        },
-        scrollBehavior = scrollBehavior,
-    )
+    Surface(color = MaterialTheme.colorScheme.surface) {
+        Column {
+            TopAppBar(
+                title = {
+                    Text(
+                        text = stringResource(R.string.movies_title),
+                        style = MaterialTheme.typography.headlineSmall,
+                    )
+                },
+                scrollBehavior = scrollBehavior,
+                // The surrounding Surface paints the background of the title and selector as one.
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent,
+                    scrolledContainerColor = Color.Transparent,
+                ),
+            )
+            SortOrderSelector(
+                selected = sortOrder,
+                onSortOrderSelected = onSortOrderSelected,
+                modifier = Modifier
+                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+                    .padding(start = ScreenMargin, end = ScreenMargin, bottom = 12.dp)
+                    .widthIn(max = 480.dp)
+                    .fillMaxWidth(),
+            )
+        }
+    }
 }
 
 @Composable
@@ -190,7 +242,7 @@ private fun MoviesGrid(
     selectedMovieId: Int?,
     nextPageStatus: LoadStatus,
     contentPadding: PaddingValues,
-    onMovieClick: (Int) -> Unit,
+    onMovieClick: (Movie) -> Unit,
     onLoadMore: () -> Unit,
     onRetryNextPage: () -> Unit,
 ) {
@@ -214,8 +266,8 @@ private fun MoviesGrid(
         columns = GridCells.Adaptive(MinPosterWidth),
         state = gridState,
         contentPadding = contentPadding,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(GridSpacing),
+        verticalArrangement = Arrangement.spacedBy(GridSpacing),
         modifier = Modifier
             .fillMaxSize()
             .testTag(MOVIES_GRID_TEST_TAG),
@@ -224,13 +276,42 @@ private fun MoviesGrid(
             MoviePosterCard(
                 movie = movie,
                 isSelected = movie.id == selectedMovieId,
-                onClick = { onMovieClick(movie.id) },
+                onClick = { onMovieClick(movie) },
+                // New pages fade in instead of popping into place.
+                modifier = Modifier.animateItem(),
             )
         }
         if (nextPageStatus != LoadStatus.Idle) {
             item(span = { GridItemSpan(maxLineSpan) }, contentType = "footer") {
                 NextPageFooter(status = nextPageStatus, onRetry = onRetryNextPage)
             }
+        }
+    }
+}
+
+/** Poster-shaped placeholders laid out like the real grid, shown while the first page loads. */
+@Composable
+private fun MoviesGridSkeleton(contentPadding: PaddingValues, modifier: Modifier = Modifier) {
+    val description = stringResource(R.string.movies_loading)
+    LazyVerticalGrid(
+        columns = GridCells.Adaptive(MinPosterWidth),
+        contentPadding = contentPadding,
+        horizontalArrangement = Arrangement.spacedBy(GridSpacing),
+        verticalArrangement = Arrangement.spacedBy(GridSpacing),
+        userScrollEnabled = false,
+        modifier = modifier
+            .fillMaxSize()
+            .testTag(MOVIES_LOADING_TEST_TAG)
+            // Announced once as "Loading movies" instead of a list of empty boxes.
+            .clearAndSetSemantics { contentDescription = description },
+    ) {
+        items(SKELETON_ITEM_COUNT) {
+            SkeletonBlock(
+                shape = MaterialTheme.shapes.medium,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(POSTER_ASPECT_RATIO),
+            )
         }
     }
 }
@@ -260,15 +341,19 @@ private fun NextPageFooter(status: LoadStatus, onRetry: () -> Unit) {
     }
 }
 
-/** Keeps the horizontal and bottom insets of [this] and replaces the top one, adding [extra]. */
+/**
+ * Grid padding from the Scaffold's inner padding: the top is handled by the container (so the
+ * pull-to-refresh indicator starts below the top bar); sides and bottom keep the system bar insets
+ * plus the screen margin.
+ */
 @Composable
-private fun PaddingValues.withoutTop(extra: androidx.compose.ui.unit.Dp): PaddingValues {
+private fun PaddingValues.toGridPadding(): PaddingValues {
     val layoutDirection = LocalLayoutDirection.current
     return PaddingValues(
-        start = calculateStartPadding(layoutDirection) + extra,
-        top = extra,
-        end = calculateEndPadding(layoutDirection) + extra,
-        bottom = calculateBottomPadding() + extra,
+        start = calculateStartPadding(layoutDirection) + ScreenMargin,
+        top = 4.dp,
+        end = calculateEndPadding(layoutDirection) + ScreenMargin,
+        bottom = calculateBottomPadding() + ScreenMargin,
     )
 }
 
@@ -285,6 +370,24 @@ private fun MoviesScreenPreview() {
                 nextPageStatus = LoadStatus.Loading,
             ),
             selectedMovieId = 1,
+            onMovieClick = {},
+            onSortOrderSelected = {},
+            onRetry = {},
+            onRefresh = {},
+            onLoadMore = {},
+            onRetryNextPage = {},
+            onRefreshErrorShown = {},
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun MoviesScreenLoadingPreview() {
+    PopMoviesTheme {
+        MoviesScreen(
+            uiState = MoviesUiState(firstPageStatus = LoadStatus.Loading),
+            selectedMovieId = null,
             onMovieClick = {},
             onSortOrderSelected = {},
             onRetry = {},
