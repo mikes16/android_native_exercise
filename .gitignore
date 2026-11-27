@@ -1,13 +1,19 @@
+# Gradle / Kotlin
+.gradle/
+.kotlin/
+build/
+
+# Local configuration (SDK path and the TMDB API key) - never commit it
+local.properties
+
+# Android Studio / IntelliJ
 *.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
+.idea/*
+!.idea/codeStyles/
+!.idea/runConfigurations.xml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# OS
 .DS_Store
-/build
-/captures
-.externalNativeBuild

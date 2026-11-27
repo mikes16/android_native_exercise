@@ -1,0 +1,26 @@
+{
+  "page": 1,
+  "total_pages": 1,
+  "results": [
+    { "id": 278, "title": "The Shawshank Redemption", "poster_path": "/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg", "vote_average": 8.7 },
+    { "id": 238, "title": "The Godfather", "poster_path": "/3bhkrj58Vtu7enYsRolD1fZdja1.jpg", "vote_average": 8.7 },
+    { "id": 424, "title": "Schindler's List", "poster_path": "/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg", "vote_average": 8.6 },
+    { "id": 155, "title": "The Dark Knight", "poster_path": "/qJ2tW6WMUDux911r6m7haRef0WH.jpg", "vote_average": 8.5 },
+    { "id": 129, "title": "Spirited Away", "poster_path": "/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg", "vote_average": 8.5 },
+    { "id": 496243, "title": "Parasite", "poster_path": "/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg", "vote_average": 8.5 },
+    { "id": 680, "title": "Pulp Fiction", "poster_path": "/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg", "vote_average": 8.5 },
+    { "id": 122, "title": "The Lord of the Rings: The Return of the King", "poster_path": "/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg", "vote_average": 8.5 },
+    { "id": 13, "title": "Forrest Gump", "poster_path": "/arw2vcBveWOVZr6pxd9XTd1TdQa.jpg", "vote_average": 8.5 },
+    { "id": 550, "title": "Fight Club", "poster_path": "/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg", "vote_average": 8.4 },
+    { "id": 244786, "title": "Whiplash", "poster_path": "/7fn624j5lj3xTme2SgiLCeuedmO.jpg", "vote_average": 8.4 },
+    { "id": 8587, "title": "The Lion King", "poster_path": "/sKCr78MXSLixwmZ8DyJLrpMsd15.jpg", "vote_average": 8.3 },
+    { "id": 105, "title": "Back to the Future", "poster_path": "/fNOH9f1aA7XRTzl1sAOx9iF553Q.jpg", "vote_average": 8.3 },
+    { "id": 603, "title": "The Matrix", "poster_path": "/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg", "vote_average": 8.2 },
+    { "id": 98, "title": "Gladiator", "poster_path": "/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg", "vote_average": 8.2 },
+    { "id": 354912, "title": "Coco", "poster_path": "/gGEsBPAijhVUFoiNpgZXqRVWJt2.jpg", "vote_average": 8.2 },
+    { "id": 10681, "title": "WALL·E", "poster_path": "/hbhFnRzzg6ZDmm8YAmxBnQpQIPh.jpg", "vote_average": 8.1 },
+    { "id": 862, "title": "Toy Story", "poster_path": "/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg", "vote_average": 8.0 },
+    { "id": 14160, "title": "Up", "poster_path": "/vpbaStTMt8qqXaEgnOR2EE4DNJk.jpg", "vote_average": 7.9 },
+    { "id": 150540, "title": "Inside Out", "poster_path": "/2H1TmgdfNtsKlU9jKdeNyYL5y8T.jpg", "vote_average": 7.9 }
+  ]
+}

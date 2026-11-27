@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ds_retry">Reintentar</string>
+
+    <string name="ds_error_no_connection_title">Sin conexión</string>
+    <string name="ds_error_no_connection_message">Revisa tu conexión a internet e inténtalo de nuevo.</string>
+    <string name="ds_error_unauthorized_title">API key inválida</string>
+    <string name="ds_error_unauthorized_message">TMDB rechazó la API key. Revisa TMDB_API_KEY en local.properties.</string>
+    <string name="ds_error_not_found_title">No encontrado</string>
+    <string name="ds_error_not_found_message">No encontramos lo que buscabas.</string>
+    <string name="ds_error_server_title">Error del servidor</string>
+    <string name="ds_error_server_message">TMDB tiene problemas en este momento. Inténtalo más tarde.</string>
+    <string name="ds_error_unknown_title">Algo salió mal</string>
+    <string name="ds_error_unknown_message">Ocurrió un error inesperado. Inténtalo de nuevo.</string>
+</resources>

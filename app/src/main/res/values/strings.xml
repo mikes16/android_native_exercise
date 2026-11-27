@@ -1,3 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Android_Native</string>
+    <!-- Brand name, the same in every language. -->
+    <string name="app_name" translatable="false">Pop Movies</string>
+    <string name="detail_placeholder">Select a movie to see its details</string>
 </resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="movies_sort_by">Ordenar por</string>
+    <string name="movies_sort_popular">Más populares</string>
+    <string name="movies_sort_top_rated">Mejor calificadas</string>
+    <string name="movies_rating_description">Calificación %1$s de 10</string>
+    <string name="movies_empty">No hay películas para mostrar en este momento.</string>
+</resources>

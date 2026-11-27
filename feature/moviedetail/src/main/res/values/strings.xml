@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="moviedetail_title">Movie details</string>
+    <string name="moviedetail_back">Back</string>
+    <string name="moviedetail_poster_description">Poster of %1$s</string>
+    <string name="moviedetail_release_date_label">Release date</string>
+    <string name="moviedetail_runtime_label">Duration</string>
+    <string name="moviedetail_runtime_hours_minutes">%1$d h %2$d min</string>
+    <string name="moviedetail_runtime_minutes">%1$d min</string>
+    <string name="moviedetail_unknown">Unknown</string>
+    <string name="moviedetail_rating_value">%1$s/10</string>
+    <string name="moviedetail_rating_description">User rating: %1$s out of 10, %2$s</string>
+    <plurals name="moviedetail_votes">
+        <item quantity="one">%1$s vote</item>
+        <item quantity="other">%1$s votes</item>
+    </plurals>
+    <string name="moviedetail_original_title">Original title</string>
+    <string name="moviedetail_synopsis">Synopsis</string>
+    <string name="moviedetail_synopsis_empty">No synopsis available.</string>
+</resources>

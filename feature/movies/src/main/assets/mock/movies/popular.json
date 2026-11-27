@@ -1,0 +1,24 @@
+{
+  "page": 1,
+  "total_pages": 1,
+  "results": [
+    { "id": 76341, "title": "Mad Max: Fury Road", "poster_path": "/8tZYtuWezp8JbcsvHYO0O46tFbo.jpg", "vote_average": 7.6 },
+    { "id": 135397, "title": "Jurassic World", "poster_path": "/rhr4y79GpxQF9IsfJItRXVaoGs4.jpg", "vote_average": 6.7 },
+    { "id": 157336, "title": "Interstellar", "poster_path": "/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg", "vote_average": 8.4 },
+    { "id": 693134, "title": "Dune: Part Two", "poster_path": "/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg", "vote_average": 8.1 },
+    { "id": 872585, "title": "Oppenheimer", "poster_path": "/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg", "vote_average": 8.1 },
+    { "id": 533535, "title": "Deadpool & Wolverine", "poster_path": "/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg", "vote_average": 7.7 },
+    { "id": 1022789, "title": "Inside Out 2", "poster_path": "/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg", "vote_average": 7.6 },
+    { "id": 402431, "title": "Wicked", "poster_path": "/c5Tqxeo1UpBvnAc3csUm7j3hlQl.jpg", "vote_average": 7.3 },
+    { "id": 558449, "title": "Gladiator II", "poster_path": "/2cxhvwyEwRlysAmRH4iodkvo0z5.jpg", "vote_average": 6.7 },
+    { "id": 361743, "title": "Top Gun: Maverick", "poster_path": "/62HCnUTziyWcpDaBO2i1DX17ljH.jpg", "vote_average": 8.2 },
+    { "id": 346698, "title": "Barbie", "poster_path": "/iuFNMS8U5cb6xfzi51Dbkovj7vM.jpg", "vote_average": 7.0 },
+    { "id": 792307, "title": "Poor Things", "poster_path": "/kCGlIMHnOm8JPXq3rXM6c5wMxcT.jpg", "vote_average": 7.7 },
+    { "id": 438631, "title": "Dune", "poster_path": "/d5NXSklXo0qyIYkgV94XAgMIckC.jpg", "vote_average": 7.8 },
+    { "id": 299534, "title": "Avengers: Endgame", "poster_path": "/or06FN3Dka5tukK1e9sl16pB3iy.jpg", "vote_average": 8.2 },
+    { "id": 475557, "title": "Joker", "poster_path": "/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg", "vote_average": 8.1 },
+    { "id": 324857, "title": "Spider-Man: Into the Spider-Verse", "poster_path": "/iiZZdoQBEYBv6id8su7ImL0oCbD.jpg", "vote_average": 8.4 },
+    { "id": 27205, "title": "Inception", "poster_path": "/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg", "vote_average": 8.4 },
+    { "id": 19995, "title": "Avatar", "poster_path": "/kyeqWdyUXW608qlYkRqosgbbJyK.jpg", "vote_average": 7.6 }
+  ]
+}

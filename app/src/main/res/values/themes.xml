@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        The UI is drawn with Compose and Material 3 (PopMoviesTheme). This platform theme only
+        sets the window background shown before the first frame, so there is no white flash.
+    -->
+    <style name="Theme.PopMovies" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+    </style>
+</resources>
